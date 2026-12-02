@@ -1,0 +1,35 @@
+services:
+  - type: web
+    name: lumen-health-api
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: '20'
+      - key: MONGODB_URI
+        sync: false
+      - key: MONGODB_DB
+        value: oussama
+      - key: MONGODB_COLLECTION
+        value: site_content
+      - key: MONGODB_ORDERS_COLLECTION
+        value: orders
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
+      - key: CLOUDINARY_FOLDER
+        value: oussama
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: CLIENT_URL
+        sync: false
+      - key: COOKIE_SAME_SITE
+        value: none

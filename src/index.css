@@ -1,0 +1,148 @@
+/* @import url() FONT IMPORTS MUST ALWAYS BE AT THE VERY TOP OF THIS FILE, ABOVE THE TAILWIND IMPORTS — DO NOT DELETE THIS COMMENT */
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap');
+
+/* CRITICAL: THE FOLLOWING TAILWIND IMPORTS MUST NEVER BE DELETED OR REORDERED — DO NOT DELETE THIS COMMENT */
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+/* END TAILWIND IMPORTS — ALL OTHER CSS MUST GO BELOW THIS LINE */
+
+html {
+  scroll-behavior: auto;
+}
+body {
+  font-family: 'Geist', ui-sans-serif, system-ui, sans-serif;
+  color: #174d2c;
+  background: #ffffff;
+  font-feature-settings: 'ss01', 'cv11';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+::selection {
+  background: #ff7518;
+  color: #ffffff;
+}
+/* Display type: tight, confident grotesk headings. */
+main h1,
+main h2 {
+  font-family: 'Geist', ui-sans-serif, system-ui, sans-serif;
+  font-weight: 600 !important;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.font-display {
+  font-weight: 500;
+  letter-spacing: -0.035em;
+}
+.tabular-nums,
+dd {
+  font-variant-numeric: tabular-nums;
+}
+.capitalize-first::first-letter {
+  text-transform: uppercase;
+}
+/* Lenis (the single smooth-scroll engine) */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+/* Services marquee — paused offscreen via IntersectionObserver, static under reduced motion */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 55s linear infinite;
+}
+.marquee:hover .marquee-track,
+.marquee[data-paused='true'] .marquee-track {
+  animation-play-state: paused;
+}
+/* Dual-thumb price range slider */
+.dual-range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  background: transparent;
+  -webkit-appearance: none;
+  appearance: none;
+  pointer-events: none;
+}
+.dual-range:focus {
+  outline: none;
+}
+.dual-range::-webkit-slider-runnable-track {
+  height: 24px;
+  background: transparent;
+}
+.dual-range::-moz-range-track {
+  height: 24px;
+  background: transparent;
+}
+.dual-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  pointer-events: auto;
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 2px solid #1c8566;
+  box-shadow: 0 1px 3px rgba(6, 43, 32, 0.2);
+  cursor: pointer;
+}
+.dual-range::-moz-range-thumb {
+  pointer-events: auto;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 2px solid #1c8566;
+  box-shadow: 0 1px 3px rgba(6, 43, 32, 0.2);
+  cursor: pointer;
+}
+.dual-range:focus-visible::-webkit-slider-thumb {
+  outline: 3px solid rgba(41, 171, 135, 0.45);
+  outline-offset: 2px;
+}
+.dual-range:focus-visible::-moz-range-thumb {
+  outline: 3px solid rgba(41, 171, 135, 0.45);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .marquee-track {
+    animation: none !important;
+    width: auto;
+    flex-wrap: wrap;
+  }
+}
