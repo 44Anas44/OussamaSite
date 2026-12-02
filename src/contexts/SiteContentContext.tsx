@@ -74,7 +74,7 @@ export function SiteContentProvider({ children }: { children: React.ReactNode })
       if (cancelled) return;
 
       if (authResult.status === 'fulfilled') {
-        setAuthenticated(authResult.value.authenticated);
+        setAuthenticated(Boolean(authResult.value?.authenticated));
       } else {
         setAuthenticated(false);
       }
@@ -82,7 +82,7 @@ export function SiteContentProvider({ children }: { children: React.ReactNode })
       if (contentResult.status === 'fulfilled') {
         setBackendOnline(true);
         const response = contentResult.value;
-        if (response.content) {
+        if (response?.content) {
           setSiteContent(mergeWithDefaults(response.content));
           setDirty(false);
           setSaveState('saved');

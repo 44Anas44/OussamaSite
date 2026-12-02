@@ -24,9 +24,15 @@ export function apiEndpoint(path: string): string {
 }
 
 export async function readApiJson<T>(response: Response): Promise<T> {
-  const data = (await response.json().catch(() => null)) as { error?: string } | null;
+  const data = (await response.json().catch(() => null)) as { error?: string } | T | null;
   if (!response.ok) {
-    throw new ApiError(data?.error || `The server returned ${response.status}.`, response.status);
+    throw new ApiError(
+      (data as { error?: string } | null)?.error || `The server returned ${response.status}.`,
+      response.status
+    );
+  }
+  if (data === null || typeof data !== 'object') {
+    throw new ApiError('The server returned an unexpected response.', response.status);
   }
   return data as T;
 }
